@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102645">
+  <title>Dashboard | SathiPay</title>
+  <link rel="icon" type="image/svg+xml" href="assets/brand.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="M3.75 10.7 12 4l8.25 6.7M5.75 9.2v10.3h12.5V9.2M9.4 19.5v-5.6h5.2v5.6"/>
+    </symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24">
+      <path d="M21 3 10.5 13.5m10.5-10.5-6.6 18-3.9-7.5L3 9.6 21 3Z"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="icon-history" viewBox="0 0 24 24">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3.5 2"/>
+    </symbol>
+    <symbol id="icon-qr" viewBox="0 0 24 24">
+      <path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3M8 8h3v3H8zM13 8h3v3h-3zM8 13h3v3H8zM14 14h2v2h-2z"/>
+    </symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="3.5"/>
+      <path d="M4.8 20c.8-4 3.5-6 7.2-6s6.4 2 7.2 6"/>
+    </symbol>
+    <symbol id="icon-logout" viewBox="0 0 24 24">
+      <path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/>
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v5M12 8v.1"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 4 4L19 6"/>
+    </symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="dashboard.html" aria-label="SathiPay home">
+        <img src="assets/brand.svg" width="46" height="46" alt="">
+        <span>
+          <span class="brand-name"><span>Sathi</span><span>Pay</span></span>
+          <small>Your Money. Your Sathi.</small>
+        </span>
+      </a>
+
+      <nav class="side-nav" aria-label="Wallet navigation">
+        <p class="nav-label">Wallet</p>
+        <a class="nav-link active" href="dashboard.html" aria-current="page">
+          <svg class="icon"><use href="#icon-home"></use></svg>
+          Overview
+        </a>
+        <span class="nav-link" aria-disabled="true">
+          <svg class="icon"><use href="#icon-send"></use></svg>
+          Send money
+          <small>Soon</small>
+        </span>
+        <span class="nav-link" aria-disabled="true">
+          <svg class="icon"><use href="#icon-plus"></use></svg>
+          Add funds
+          <small>Soon</small>
+        </span>
+        <span class="nav-link" aria-disabled="true">
+          <svg class="icon"><use href="#icon-history"></use></svg>
+          History
+          <small>Soon</small>
+        </span>
+        <span class="nav-link" aria-disabled="true">
+          <svg class="icon"><use href="#icon-qr"></use></svg>
+          QR pay
+          <small>Soon</small>
+        </span>
+
+        <p class="nav-label second">Account</p>
+        <a class="nav-link" href="index.html">
+          <svg class="icon"><use href="#icon-user"></use></svg>
+          Sign out of preview
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="preview-note">
+          <svg class="icon"><use href="#icon-info"></use></svg>
+          <p>This is a static interface preview. Login and payments are coming next.</p>
+        </div>
+        <div class="user-mini">
+          <span class="avatar">AS</span>
+          <span>
+            <strong>Aarav Shrestha</strong>
+            <small>SP-1001</small>
+          </span>
+          <a href="index.html" aria-label="Sign out of preview">
+            <svg class="icon"><use href="#icon-logout"></use></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <a class="brand compact" href="dashboard.html" aria-label="SathiPay home">
+            <img src="assets/brand.svg" width="36" height="36" alt="">
+            <span>
+              <span class="brand-name"><span>Sathi</span><span>Pay</span></span>
+            </span>
+          </a>
+        </div>
+        <div class="topbar-context">
+          <span>Personal wallet</span>
+          <span class="dot"></span>
+          <span class="live-dot">Preview mode</span>
+        </div>
+        <a class="topbar-profile" href="index.html" title="Exit the preview">
+          <span>Aarav</span>
+          <span class="avatar small">AS</span>
+        </a>
+      </header>
+
+      <main class="main-content">
+        <div class="preview-alert">
+          <svg class="icon"><use href="#icon-info"></use></svg>
+          <p><strong>Web interface preview.</strong> The dashboard is visual only for now. The Django backend and database will be connected in the next steps.</p>
+        </div>
+
+        <header class="page-heading">
+          <div>
+            <p class="eyebrow">Monday, 7 December</p>
+            <h1>Namaste, Aarav.</h1>
+            <p>Here’s what’s moving in your wallet today.</p>
+          </div>
+          <span class="primary-button" aria-disabled="true">
+            Send money
+            <svg class="icon"><use href="#icon-send"></use></svg>
+          </span>
+        </header>
+
+        <div class="dashboard-grid">
+          <section class="balance-card">
+            <div class="balance-top">
+              <span>Available balance</span>
+              <span class="glass-pill">Simulated</span>
+            </div>
+            <div class="balance-middle">
+              <p><small>NPR</small> 12,500.00</p>
+              <span>Wallet SP-1001</span>
+            </div>
+            <div class="balance-actions">
+              <span class="white-button">
+                <svg class="icon"><use href="#icon-send"></use></svg>
+                Send money
+              </span>
+              <span class="glass-button">
+                <svg class="icon"><use href="#icon-plus"></use></svg>
+                Add funds
+              </span>
+            </div>
+            <div class="balance-art" aria-hidden="true">S</div>
+          </section>
+
+          <section class="quick-card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Shortcuts</p>
+                <h2>Quick actions</h2>
+              </div>
+              <span class="soft-badge">Preview</span>
+            </div>
+            <div class="quick-grid">
+              <span class="quick-item">
+                <i class="quick-icon blue"><svg class="icon"><use href="#icon-send"></use></svg></i>
+                <strong>Send money</strong>
+                <small>To another customer</small>
+              </span>
+              <span class="quick-item">
+                <i class="quick-icon cyan"><svg class="icon"><use href="#icon-plus"></use></svg></i>
+                <strong>Add funds</strong>
+                <small>Simulated top-up</small>
+              </span>
+              <span class="quick-item">
+                <i class="quick-icon navy"><svg class="icon"><use href="#icon-qr"></use></svg></i>
+                <strong>QR pay</strong>
+                <small>Demo scan</small>
+              </span>
+              <span class="quick-item">
+                <i class="quick-icon pale"><svg class="icon"><use href="#icon-history"></use></svg></i>
+                <strong>History</strong>
+                <small>Every activity</small>
+              </span>
+            </div>
+          </section>
+        </div>
+
+        <div class="lower-grid">
+          <section class="panel activity-card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Latest activity</p>
+                <h2>Recent transactions</h2>
+              </div>
+              <span class="text-link">View all <span aria-hidden="true">→</span></span>
+            </div>
+
+            <div class="transaction-list">
+              <div class="transaction">
+                <span class="txn-icon in"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                <span class="txn-copy">
+                  <strong>Nima Gurung</strong>
+                  <small>Money received · 02 Dec</small>
+                </span>
+                <span class="txn-amount in">+ NPR 1,500.00</span>
+              </div>
+              <div class="transaction">
+                <span class="txn-icon out"><svg class="icon"><use href="#icon-send"></use></svg></span>
+                <span class="txn-copy">
+                  <strong>Nima Gurung</strong>
+                  <small>Money sent · 26 Nov</small>
+                </span>
+                <span class="txn-amount">− NPR 2,000.00</span>
+              </div>
+              <div class="transaction">
+                <span class="txn-icon in"><svg class="icon"><use href="#icon-plus"></use></svg></span>
+                <span class="txn-copy">
+                  <strong>SathiPay demo bank</strong>
+                  <small>Added funds · 30 Nov</small>
+                </span>
+                <span class="txn-amount in">+ NPR 5,000.00</span>
+              </div>
+            </div>
+          </section>
+
+          <aside class="side-column">
+            <section class="identity-card">
+              <div class="identity-top">
+                <span class="identity-mark">S</span>
+                <span class="soft-badge">SathiPay ID</span>
+              </div>
+              <p class="eyebrow">Your wallet identity</p>
+              <h2>SP-1001</h2>
+              <p>Use your registered phone number to receive demo payments.</p>
+              <div class="identity-person">
+                <span class="avatar small">AS</span>
+                <span>
+                  <strong>Aarav Shrestha</strong>
+                  <small>9800 000 001</small>
+                </span>
+              </div>
+            </section>
+
+            <div class="tip-card">
+              <svg class="icon"><use href="#icon-info"></use></svg>
+              <p>This is only the UI preview. No real money can be added or transferred yet.</p>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="app-footer">
+          <span>SathiPay · Student project</span>
+          <span>Your Money. Your Sathi.</span>
+        </footer>
+      </main>
+
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a class="mobile-nav-item active" href="dashboard.html">
+          <svg class="icon"><use href="#icon-home"></use></svg>
+          Home
+        </a>
+        <span class="mobile-nav-item">
+          <svg class="icon"><use href="#icon-history"></use></svg>
+          History
+        </span>
+        <span class="mobile-nav-send">
+          <i><svg class="icon"><use href="#icon-send"></use></svg></i>
+          Send
+        </span>
+        <span class="mobile-nav-item">
+          <svg class="icon"><use href="#icon-qr"></use></svg>
+          QR pay
+        </span>
+        <a class="mobile-nav-item" href="index.html">
+          <svg class="icon"><use href="#icon-user"></use></svg>
+          Exit
+        </a>
+      </nav>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102645">
+  <title>Sign in | SathiPay</title>
+  <link rel="icon" type="image/svg+xml" href="assets/brand.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body class="signin-page">
+  <main class="signin-layout">
+    <section class="signin-story">
+      <div class="story-brand">
+        <img src="assets/brand.svg" width="38" height="38" alt="">
+        <span>
+          <strong>SathiPay</strong>
+          <small>Web interface preview</small>
+        </span>
+      </div>
+
+      <div class="story-copy">
+        <p class="eyebrow light">A simple wallet for everyday Nepal</p>
+        <h1>Money that moves<br><span>with a sathi.</span></h1>
+        <p class="story-lead">
+          A first look at the SathiPay interface. Send, top up and keep your
+          practice wallet close, all from one calm place.
+        </p>
+      </div>
+
+      <div class="wallet-preview" aria-hidden="true">
+        <div class="wallet-preview__top">
+          <span>Available balance</span>
+          <span class="simulated-pill">Simulated</span>
+        </div>
+        <p class="wallet-preview__amount"><small>NPR</small> 12,500.00</p>
+        <div class="wallet-preview__activity">
+          <span class="mini-avatar">NG</span>
+          <span>
+            <strong>Nima Gurung</strong>
+            <small>Money received</small>
+          </span>
+          <b>+ 2,000.00</b>
+        </div>
+      </div>
+
+      <p class="story-note">Academic prototype. No real money or bank account is connected.</p>
+    </section>
+
+    <section class="signin-panel" aria-labelledby="signin-title">
+      <div class="signin-card">
+        <a class="brand" href="index.html" aria-label="SathiPay home">
+          <img src="assets/brand.svg" width="48" height="48" alt="">
+          <span>
+            <span class="brand-name"><span>Sathi</span><span>Pay</span></span>
+            <small>Your Money. Your Sathi.</small>
+          </span>
+        </a>
+
+        <span class="preview-badge">Interface preview</span>
+        <h2 id="signin-title">Sign in to your wallet.</h2>
+        <p class="signin-intro">
+          This is the first visual version of SathiPay. Login will be connected
+          to Django in the next step.
+        </p>
+
+        <form class="signin-form" action="dashboard.html" method="get">
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <div class="phone-input">
+              <span>+977</span>
+              <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98XXXXXXXX">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-input">
+              <input id="password" type="password" autocomplete="current-password" placeholder="Enter your password">
+              <button type="button" data-toggle-password aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <button class="primary-button full-width" type="submit">
+            Sign in
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div class="demo-note">
+          <strong>Preview only</strong>
+          <p>These fields are not connected yet. Clicking Sign in opens the dashboard design.</p>
+        </div>
+
+        <p class="fine-print">SathiPay is a student project. All balances and payments are simulated.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
