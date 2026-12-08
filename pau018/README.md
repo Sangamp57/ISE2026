@@ -1,21 +1,26 @@
 # SathiPay
 
-SathiPay is a Nepali digital wallet project for my Introduction to Software Engineering final assignment. The plan is to build the working app with Django and MySQL. All money and payments will be simulated.
+SathiPay is my final project for Introduction to Software Engineering. I am making a simple digital wallet for Nepal. The real app will use Django and MySQL, and every balance and payment in it will be simulated.
 
-## What I worked on today
+## What I have made so far
 
-Today I started the web interface. I made two responsive pages:
+I have finished the first version of the web pages:
 
-- `interface/index.html` - sign-in page
-- `interface/dashboard.html` - wallet overview with balance, quick actions and recent transactions
+- sign-in page
+- dashboard
+- add funds
+- send money
+- transaction history
+- account details
+- QR payment concept
 
-These pages are static for now. The sign-in form opens the dashboard preview, but there is no real login yet. I also have not connected the database or the money features.
+They are built with HTML and CSS. The forms and buttons are only visual for now. Login, the database, top-ups, transfers and the real transaction history are not connected yet.
 
-## How to view it
+I used a deep navy, electric blue and cyan design, with a custom S logo and the tagline "Your Money. Your Sathi." The pages also change for smaller phone screens.
 
-You can open `interface/index.html` directly in a browser.
+## How to view the pages
 
-Or run a small local server from this folder:
+The best way is to run a small local server from the `interface` folder:
 
 ```powershell
 cd interface
@@ -28,19 +33,10 @@ Then open:
 http://127.0.0.1:8000/
 ```
 
-The sign-in button opens `dashboard.html`. You can use the back link in the dashboard to return to the sign-in preview.
-
-## Design
-
-I used a deep navy, electric blue and cyan theme with white and pale blue-grey backgrounds. The interface has a custom S logo, the SathiPay wordmark, and the tagline "Your Money. Your Sathi."
-
-The pages adjust for phone-sized screens, including a mobile bottom navigation on the dashboard.
+The sign-in button opens the dashboard. From there you can visit the other pages through the sidebar or the mobile navigation.
 
 ## Next steps
 
-1. Set up the Django project and MySQL database.
-2. Add the user, wallet and transaction tables.
-3. Connect sign-in and sessions.
-4. Add simulated top-up and money transfer.
-5. Add transaction history and account pages.
-6. Add validation, tests and setup notes.
+I will set up the Django project and MySQL database next. After that I will connect the login, wallet balances, simulated top-up and transfer features, then replace the sample history with real database records.
+
+This is a student project. No real money, bank account or payment gateway is connected.
