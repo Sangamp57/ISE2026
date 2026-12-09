@@ -22,7 +22,7 @@ SathiPay is my final project for Introduction to Software Engineering. It is a s
 You need Python and MySQL 8.0.
 
 1. Open `database/setup_mysql.sql`, change the database password, and run it in MySQL as an administrator.
-2. Copy `.env.example` to `.env` and use the same database password.
+2. Copy `.env.example` to `.env` and use the same database password. For local development, set `DJANGO_DEBUG=1` so Django serves the CSS and logo.
 3. Create and activate a virtual environment.
 4. Install the packages:
 
