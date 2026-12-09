@@ -1,42 +1,62 @@
 # SathiPay
 
-SathiPay is my final project for Introduction to Software Engineering. I am making a simple digital wallet for Nepal. The real app will use Django and MySQL, and every balance and payment in it will be simulated.
+SathiPay is my final project for Introduction to Software Engineering. It is a simple digital wallet for Nepal. The working app uses Django, MySQL and plain HTML/CSS. Every balance and payment is simulated.
 
-## What I have made so far
+## What is in this folder
 
-I have finished the first version of the web pages:
+- A working Django wallet app with sign-in, logout, dashboard, add funds, send money, transaction history, account details and a simulated QR page.
+- A MySQL database setup file.
+- Django templates, CSS, fonts and the SathiPay logo.
+- Automated tests for the main wallet rules.
+- An earlier static interface preview in `interface/` for design reference.
 
-- sign-in page
-- dashboard
-- add funds
-- send money
-- transaction history
-- account details
-- QR payment concept
+## Demo accounts
 
-They are built with HTML and CSS. The forms and buttons are only visual for now. Login, the database, top-ups, transfers and the real transaction history are not connected yet.
+| Customer | Phone | Password |
+|---|---|---|
+| Aarav Shrestha | 9800000001 | Sathi@123 |
+| Nima Gurung | 9800000002 | Sathi@456 |
 
-I used a deep navy, electric blue and cyan design, with a custom S logo and the tagline "Your Money. Your Sathi." The pages also change for smaller phone screens.
+## Running it
 
-## How to view the pages
+You need Python and MySQL 8.0.
 
-The best way is to run a small local server from the `interface` folder:
+1. Open `database/setup_mysql.sql`, change the database password, and run it in MySQL as an administrator.
+2. Copy `.env.example` to `.env` and use the same database password.
+3. Create and activate a virtual environment.
+4. Install the packages:
 
 ```powershell
-cd interface
-python -m http.server 8000
+python -m pip install -r requirements.txt
 ```
 
-Then open:
+5. Create the tables and demo data:
 
-```text
-http://127.0.0.1:8000/
+```powershell
+python manage.py migrate
+python manage.py seed_demo
 ```
 
-The sign-in button opens the dashboard. From there you can visit the other pages through the sidebar or the mobile navigation.
+6. Start the app:
 
-## Next steps
+```powershell
+python manage.py runserver
+```
 
-I will set up the Django project and MySQL database next. After that I will connect the login, wallet balances, simulated top-up and transfer features, then replace the sample history with real database records.
+Then open `http://127.0.0.1:8000/login/`.
 
-This is a student project. No real money, bank account or payment gateway is connected.
+## Tests
+
+```powershell
+python manage.py test
+```
+
+The project has tests for successful transfers, insufficient funds, invalid amounts, duplicate submissions, add funds, QR simulation, login and CSRF protection.
+
+## Notes
+
+No database or `.env` file is included in this repository. The database should be recreated with the migrations and seed command above.
+
+All money in this project is simulated. No real bank, card, payment gateway or live QR service is connected.
+
+The `interface/` folder is only an earlier HTML/CSS design preview. The working application is the Django project in the root of `pau018/`.
