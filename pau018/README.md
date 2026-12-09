@@ -8,7 +8,6 @@ SathiPay is my final project for Introduction to Software Engineering. It is a s
 - A MySQL database setup file.
 - Django templates, CSS, fonts and the SathiPay logo.
 - Automated tests for the main wallet rules.
-- An earlier static interface preview in `interface/` for design reference.
 
 ## Demo accounts
 
@@ -59,4 +58,4 @@ No database or `.env` file is included in this repository. The database should b
 
 All money in this project is simulated. No real bank, card, payment gateway or live QR service is connected.
 
-The `interface/` folder is only an earlier HTML/CSS design preview. The working application is the Django project in the root of `pau018/`.
+The interface is server-rendered with Django templates and plain forms. No JavaScript file is required.
