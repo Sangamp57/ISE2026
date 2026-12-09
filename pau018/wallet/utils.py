@@ -79,6 +79,11 @@ def generate_reference():
     return f"SP-{stamp}-{secrets.token_hex(3).upper()}"
 
 
+def generate_wallet_id():
+    """Create an unguessable wallet ID that fits the model's 16 characters."""
+    return f"SP-{secrets.token_hex(4).upper()}"
+
+
 def make_qr_data_uri(payload):
     """Render a QR identifier locally as an inline SVG data URI."""
     image = qrcode.make(

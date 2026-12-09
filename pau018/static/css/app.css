@@ -2692,6 +2692,21 @@ input[type="number"]::-webkit-inner-spin-button {
 .auth-submit .icon { transition: transform 160ms ease; }
 .auth-submit:hover .icon { transform: translateX(2px); }
 
+.auth-switch {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.auth-switch a {
+  color: var(--blue-dark);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.auth-switch a:hover { text-decoration: underline; }
+
 .demo-login {
   margin-top: 23px;
   padding-top: 20px;

@@ -4,7 +4,7 @@ SathiPay is my final project for Introduction to Software Engineering. It is a s
 
 ## What is in this folder
 
-- A working Django wallet app with sign-in, logout, dashboard, add funds, send money, transaction history, account details and a simulated QR page.
+- A working Django wallet app with sign-in, registration, logout, dashboard, add funds, send money, transaction history, account details and a simulated QR page.
 - A MySQL database setup file.
 - Django templates, CSS, fonts and the SathiPay logo.
 - Automated tests for the main wallet rules.
@@ -42,7 +42,7 @@ python manage.py seed_demo
 python manage.py runserver
 ```
 
-Then open `http://127.0.0.1:8000/login/`.
+Then open `http://127.0.0.1:8000/login/`. New customers can choose **Create a wallet** on the sign-in page. A new wallet starts with a zero balance and can use the simulated add-funds flow.
 
 ## Tests
 
@@ -50,7 +50,7 @@ Then open `http://127.0.0.1:8000/login/`.
 python manage.py test
 ```
 
-The project has tests for successful transfers, insufficient funds, invalid amounts, duplicate submissions, add funds, QR simulation, login and CSRF protection.
+The project has tests for registration, successful transfers, insufficient funds, invalid amounts, duplicate submissions, add funds, QR simulation, login and CSRF protection.
 
 ## Notes
 

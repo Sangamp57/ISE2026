@@ -9,12 +9,13 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import get_user_model, login, logout
 from django.contrib.auth.decorators import login_required
+from django.db import IntegrityError, transaction
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from .forms import AddFundsForm, LoginForm, TransferForm
-from .models import Transaction
+from .forms import AddFundsForm, LoginForm, RegisterForm, TransferForm
+from .models import Transaction, Wallet
 from .services import (
     DuplicateRequestError,
     InsufficientFundsError,
@@ -23,7 +24,7 @@ from .services import (
     transfer_money,
 )
 from .tokens import consume_form_token, issue_form_token
-from .utils import format_npr, make_qr_data_uri
+from .utils import format_npr, generate_wallet_id, make_qr_data_uri
 
 
 def login_view(request):
@@ -39,6 +40,43 @@ def login_view(request):
         return redirect("dashboard")
 
     return render(request, "auth/login.html", {"form": form})
+
+
+def register_view(request):
+    if request.user.is_authenticated:
+        return redirect("dashboard")
+
+    form = RegisterForm(request.POST or None)
+
+    if request.method == "POST" and form.is_valid():
+        try:
+            with transaction.atomic():
+                user = get_user_model().objects.create_user(
+                    username=form.cleaned_data["phone"],
+                    password=form.cleaned_data["password1"],
+                    first_name=form.first_name,
+                    last_name=form.last_name,
+                )
+                Wallet.objects.create(
+                    user=user,
+                    wallet_id=generate_wallet_id(),
+                    balance_paisa=0,
+                )
+        except IntegrityError:
+            form.add_error(
+                "phone",
+                "A SathiPay wallet is already registered with this number.",
+            )
+        else:
+            login(request, user)
+            messages.success(
+                request,
+                "Your SathiPay wallet is ready. "
+                "Add simulated funds to get started.",
+            )
+            return redirect("dashboard")
+
+    return render(request, "auth/register.html", {"form": form})
 
 
 @login_required

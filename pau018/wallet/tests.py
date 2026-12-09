@@ -1,5 +1,7 @@
 """Meaningful customer-flow tests for the SathiPay prototype.
 
+Covers registration, authentication, top-ups, transfers, and history.
+
 Run with:
     python manage.py test
 """
@@ -288,3 +290,92 @@ class AuthenticationTests(TestCase):
         csrf_client.force_login(self.user)
         response = csrf_client.post(reverse("add_funds"), {"amount": "100"})
         self.assertEqual(response.status_code, 403)
+
+
+class RegistrationTests(TestCase):
+    password = "Himalayan@2026"
+
+    def _registration_data(self, **overrides):
+        data = {
+            "full_name": "Sita Sharma",
+            "phone": "9841234567",
+            "password1": self.password,
+            "password2": self.password,
+        }
+        data.update(overrides)
+        return data
+
+    def test_login_page_links_to_registration(self):
+        response = self.client.get(reverse("login"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, reverse("register"))
+        self.assertContains(response, "Create a wallet")
+
+    def test_registration_creates_customer_wallet_and_signs_them_in(self):
+        response = self.client.post(
+            reverse("register"),
+            self._registration_data(phone="+977 984-123-4567"),
+        )
+
+        self.assertRedirects(response, reverse("dashboard"))
+
+        User = get_user_model()
+        user = User.objects.get(username="9841234567")
+        self.assertEqual(user.first_name, "Sita")
+        self.assertEqual(user.last_name, "Sharma")
+        self.assertTrue(user.check_password(self.password))
+        self.assertEqual(user.wallet.balance_paisa, 0)
+        self.assertRegex(user.wallet.wallet_id, r"^SP-[0-9A-F]{8}$")
+        self.assertEqual(self.client.session["_auth_user_id"], str(user.pk))
+
+        dashboard = self.client.get(reverse("dashboard"))
+        self.assertContains(dashboard, "Sita")
+
+    def test_duplicate_phone_number_is_rejected(self):
+        User = get_user_model()
+        User.objects.create_user(
+            username="9841234567",
+            password=self.password,
+            first_name="Existing",
+            last_name="Customer",
+        )
+
+        response = self.client.post(
+            reverse("register"),
+            self._registration_data(),
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "already registered with this number")
+        self.assertEqual(User.objects.filter(username="9841234567").count(), 1)
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_password_mismatch_is_rejected(self):
+        response = self.client.post(
+            reverse("register"),
+            self._registration_data(password2="Different@2026"),
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "The two passwords do not match")
+        self.assertFalse(
+            get_user_model().objects.filter(username="9841234567").exists()
+        )
+
+    def test_signed_in_customer_cannot_open_registration_page(self):
+        User = get_user_model()
+        user = User.objects.create_user(
+            username="9855555555",
+            password=self.password,
+        )
+        Wallet.objects.create(
+            user=user,
+            wallet_id="SP-REGISTER-TEST",
+            balance_paisa=0,
+        )
+        self.client.force_login(user)
+
+        response = self.client.get(reverse("register"))
+
+        self.assertRedirects(response, reverse("dashboard"))

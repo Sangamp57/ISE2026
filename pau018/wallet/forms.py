@@ -5,6 +5,8 @@ from decimal import Decimal
 from django import forms
 from django.conf import settings
 from django.contrib.auth import authenticate, get_user_model
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 
 from .utils import decimal_to_paisa, format_npr, normalize_phone
 
@@ -62,6 +64,122 @@ class LoginForm(forms.Form):
 
         self.user = user
         return cleaned_data
+
+
+class RegisterForm(forms.Form):
+    full_name = forms.CharField(
+        label="Full name",
+        max_length=150,
+        strip=True,
+        error_messages={"required": "Enter your full name."},
+        widget=forms.TextInput(
+            attrs={
+                "autocomplete": "name",
+                "placeholder": "e.g. Sita Sharma",
+                "autofocus": True,
+            }
+        ),
+    )
+    phone = forms.CharField(
+        label="Phone number",
+        max_length=20,
+        error_messages={"required": "Enter your phone number."},
+        widget=forms.TextInput(
+            attrs={
+                "autocomplete": "tel",
+                "inputmode": "tel",
+                "placeholder": "98XXXXXXXX",
+            }
+        ),
+    )
+    password1 = forms.CharField(
+        label="Password",
+        strip=False,
+        error_messages={"required": "Choose a password."},
+        widget=forms.PasswordInput(
+            attrs={
+                "autocomplete": "new-password",
+                "placeholder": "Create a password",
+            }
+        ),
+    )
+    password2 = forms.CharField(
+        label="Confirm password",
+        strip=False,
+        error_messages={"required": "Repeat your password."},
+        widget=forms.PasswordInput(
+            attrs={
+                "autocomplete": "new-password",
+                "placeholder": "Repeat your password",
+            }
+        ),
+    )
+
+    def clean_full_name(self):
+        full_name = " ".join(self.cleaned_data["full_name"].split())
+        if len(full_name) < 2:
+            raise forms.ValidationError("Enter your full name.")
+        return full_name
+
+    def clean_phone(self):
+        normalized_phone = normalize_phone(self.cleaned_data.get("phone"))
+        if not normalized_phone:
+            raise forms.ValidationError(
+                "Enter a valid 10-digit Nepali mobile number."
+            )
+
+        if (
+            get_user_model()
+            .objects.filter(username=normalized_phone)
+            .exists()
+        ):
+            raise forms.ValidationError(
+                "A SathiPay wallet is already registered with this number."
+            )
+
+        return normalized_phone
+
+    def clean_password1(self):
+        password = self.cleaned_data.get("password1")
+        if not password:
+            return password
+
+        first_name, last_name = self._name_parts()
+        provisional_user = get_user_model()(
+            username=self.cleaned_data.get("phone", ""),
+            first_name=first_name,
+            last_name=last_name,
+        )
+
+        try:
+            validate_password(password, user=provisional_user)
+        except ValidationError as error:
+            raise forms.ValidationError(error.messages) from error
+
+        return password
+
+    def clean(self):
+        cleaned_data = super().clean()
+        password1 = cleaned_data.get("password1")
+        password2 = cleaned_data.get("password2")
+
+        if password1 and password2 and password1 != password2:
+            self.add_error("password2", "The two passwords do not match.")
+
+        return cleaned_data
+
+    @property
+    def first_name(self):
+        return self._name_parts()[0]
+
+    @property
+    def last_name(self):
+        return self._name_parts()[1]
+
+    def _name_parts(self):
+        full_name = self.cleaned_data.get("full_name", "")
+        first_name, _, last_name = full_name.partition(" ")
+        return first_name, last_name
 
 
 class AddFundsForm(forms.Form):
