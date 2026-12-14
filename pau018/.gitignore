@@ -1,15 +1,18 @@
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
 
 # Local environment and secrets
 .venv/
 .env
-db.sqlite3
-*.sqlite3
 
-# Editor and OS files
-.vscode/
-.DS_Store
-*.log
+# Runtime database and uploaded/generated files
+instance/
+node_modules/
+
+# Submission artefacts and reference files
+SathiPay_Final_Submission_Ready/
+SathiPay_Final_Submission_Ready.zip
+Final Project(1).docx
+sathipay_er.sql
